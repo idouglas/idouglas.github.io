@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Build Log — Ian Douglas</title>
+    <meta name="description" content="A running log of systems, agents, and experiments in progress.">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+      .log-entry { margin: 0; padding: 1.5rem 1.2rem; border: 1px solid var(--rule); border-radius: 8px; background: var(--surface); box-shadow: var(--shadow); }
+      .log-entry + .log-entry { margin-top: 1rem; }
+      .log-entry h3 { margin-bottom: 0.25rem; }
+      .log-entry .date { display: block; margin-bottom: 0.55rem; }
+      .log-entry ul { margin: 0.75rem 0 0; padding-left: 1.15rem; }
+      .log-entry ul li { margin-bottom: 0.3rem; }
+      .log-entry .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.9rem; }
+      .tag { padding: 0.2rem 0.55rem; border: 1px solid var(--rule); border-radius: 4px; color: var(--accent); font-size: 0.8rem; font-weight: 700; }
+      .back { display: inline-flex; align-items: center; gap: 0.4rem; margin-bottom: 2.5rem; color: var(--text); font-weight: 700; text-decoration: none; font-size: 0.92rem; }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <a class="back" href="/">&larr; Back</a>
+
+      <header class="hero">
+        <p class="eyebrow">Build Log</p>
+        <h1>What&rsquo;s shipping.</h1>
+        <p class="summary">
+          A running record of systems built, bugs fixed, and problems solved across
+          active projects. Updated daily when there&rsquo;s work worth logging.
+        </p>
+      </header>
+
+      <section aria-labelledby="log-heading">
+        <div class="section-heading">
+          <p class="eyebrow">May 2026</p>
+          <h2 id="log-heading">Week of May 18&ndash;25</h2>
+        </div>
+
+        <div class="log-entry">
+          <p class="date eyebrow">May 24&ndash;25, 2026</p>
+          <h3>WorkContextCoworker &mdash; Agentforce Employee Agent</h3>
+          <p>
+            End-to-end Agentforce integration for the work-context-pipeline. The agent reads
+            structured daily context from Salesforce and surfaces pipeline, open actions,
+            hiring status, and team pulse conversationally.
+          </p>
+          <ul>
+            <li>Deployed <code>WorkContext__c</code> custom object with 16 fields to <code>voice-demo-org</code></li>
+            <li>Built <code>sf_sync.py</code> &mdash; parses iCloud markdown, pushes records via Salesforce REST API (query-then-create-or-update; bulk upsert blocked by external ID FLS gap)</li>
+            <li>Split single Apex class into 6 dedicated <code>@InvocableMethod</code> classes (one per class is a hard Salesforce platform constraint)</li>
+            <li>Created 6 GenAiFunction metadata bundles to register actions in the Agentforce action registry before publish</li>
+            <li>Fixed 7 deploy/publish errors: reserved keywords (<code>date</code>, <code>context_date</code>), external ID type mismatch (Date&rarr;Text), missing <code>sfdx-project.json</code>, FLS gaps requiring permission set, input binding key mismatches</li>
+            <li>All Apex classes fall back to most-recent record (<code>ORDER BY Context_Date__c DESC LIMIT 1</code>) when no date passed &mdash; agent works without explicit date anchor</li>
+            <li>Fixed agent reasoning instructions to infer urgency from text cues (TODAY, before weekend) rather than requiring emoji markers in the data</li>
+            <li>Agent live and returning real data: Capgemini, McKinsey SIC, interview pipeline, stakeholder signals</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">Agentforce</span>
+            <span class="tag">Apex</span>
+            <span class="tag">Salesforce CLI</span>
+            <span class="tag">Python</span>
+            <span class="tag">Agent Script DSL</span>
+          </div>
+        </div>
+
+        <div class="log-entry">
+          <p class="date eyebrow">May 21, 2026</p>
+          <h3>work-context-pipeline &mdash; Initial Build</h3>
+          <p>
+            iCloud-based daily context pipeline. Reads calendar events and Salesforce pipeline,
+            writes structured markdown to <code>daily-context/YYYY-MM-DD.md</code> as the
+            single source of truth for the day.
+          </p>
+          <ul>
+            <li>Built <code>collect.py</code> &mdash; calendar + SF pipeline reader, structured markdown output</li>
+            <li>Documented Slackbot morning brief and EOD brief prompt sequences in <code>slackbot-routines.md</code></li>
+            <li>Fixed <code>gh</code> PATH issue in launchd context; removed unused transcript/people-state code</li>
+            <li>Architecture decision: pipeline owns the file, coworker reads it &mdash; single iCloud directory as the decoupled interface between the two projects</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">Python</span>
+            <span class="tag">iCloud</span>
+            <span class="tag">Slackbot</span>
+          </div>
+        </div>
+
+      </section>
+
+      <section aria-labelledby="about-log">
+        <div class="section-heading">
+          <p class="eyebrow">About this log</p>
+          <h2 id="about-log">How it works.</h2>
+        </div>
+        <p>
+          Updated at the end of each working day. Entries cover shipped features, resolved
+          bugs, architecture decisions, and anything else worth a permanent record.
+          All projects at <a href="https://github.com/idouglas">github.com/idouglas</a>.
+        </p>
+      </section>
+
+    </main>
+  </body>
+</html>
