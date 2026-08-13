@@ -38,12 +38,12 @@ body {
 .page {
   width: min(100% - 40px, 1040px);
   margin: 0 auto;
-  padding: 9vh 0 10vh;
+  padding: 4.5vh 0 10vh;
 }
 
 .hero {
   max-width: 920px;
-  margin-bottom: 4.5rem;
+  margin-bottom: 2.15rem;
 }
 
 .eyebrow {
@@ -64,10 +64,10 @@ ul {
 }
 
 h1 {
-  max-width: 11ch;
-  margin-bottom: 1.4rem;
-  font-size: clamp(3.1rem, 8vw, 6.8rem);
-  line-height: 0.92;
+  max-width: 28ch;
+  margin-bottom: 1rem;
+  font-size: clamp(2rem, 4.4vw, 3.45rem);
+  line-height: 0.98;
   letter-spacing: 0;
 }
 
@@ -94,9 +94,9 @@ li {
 
 .summary {
   max-width: 46rem;
-  margin-bottom: 1.75rem;
+  margin-bottom: 1.35rem;
   color: var(--text);
-  font-size: clamp(1.18rem, 2vw, 1.45rem);
+  font-size: clamp(1.12rem, 1.8vw, 1.32rem);
 }
 
 section {
